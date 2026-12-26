@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ôn Tập Học Kì 1 - Lớp 4</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phông chữ tiếng Việt thân thiện, dễ đọc cho học sinh tiểu học -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #ffedd5 100%);
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Hiệu ứng nút bấm nổi 3D vui nhộn */
+        .btn-3d {
+            transition: all 0.1s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            box-shadow: 0 6px 0 #0369a1;
+        }
+        .btn-blue:active {
+            box-shadow: 0 2px 0 #0369a1;
+        }
+
+        .btn-orange {
+            background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+            box-shadow: 0 6px 0 #c2410c;
+        }
+        .btn-orange:active {
+            box-shadow: 0 2px 0 #c2410c;
+        }
+
+        .btn-green {
+            background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+            box-shadow: 0 6px 0 #15803d;
+        }
+        .btn-green:active {
+            box-shadow: 0 2px 0 #15803d;
+        }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+            box-shadow: 0 6px 0 #5b21b6;
+        }
+        .btn-purple:active {
+            box-shadow: 0 2px 0 #5b21b6;
+        }
+
+        /* Hiệu ứng chuyển động nhẹ */
+        @keyframes bounceIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            60% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+        .animate-bounce-in {
+            animation: bounceIn 0.35s ease-out forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.3s ease-in-out;
+        }
+
+        /* Pháo hoa đơn giản bằng CSS */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 100;
+            animation: fall 1s ease-out forwards;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(150px) scale(0.3); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col items-center justify-start p-3 sm:p-5">
+
+    <!-- Thanh Header cố định -->
+    <header class="w-full max-w-lg flex items-center justify-between mb-3 px-1">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl sm:text-3xl">🎒</span>
+            <span class="font-extrabold text-sky-700 text-lg sm:text-xl tracking-tight">Ôn Tập Lớp 4</span>
+        </div>
+        <button id="soundToggle" onclick="toggleSound()" class="bg-white/90 border-2 border-sky-200 text-sky-700 font-bold px-3 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 text-sm active:scale-95 transition">
+            <span id="soundIcon">🔊</span>
+            <span id="soundText">Âm thanh</span>
+        </button>
+    </header>
+
+    <!-- Khung nội dung chính -->
+    <main class="w-full max-w-lg">
+
+        <!-- 1. MÀN HÌNH CHÍNH (HOME) -->
+        <section id="homeScreen" class="bg-white rounded-3xl shadow-xl border-4 border-sky-300 p-5 sm:p-6 animate-bounce-in">
+            <div class="text-center mb-5">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-100 border-4 border-amber-300 mb-3 text-4xl shadow-inner">
+                    🌟
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-sky-700 leading-tight">
+                    Vui Học Ôn Tập HK1
+                </h1>
+                <p class="text-slate-600 font-semibold mt-1 text-sm sm:text-base">
+                    Lịch sử & Địa lí + Khoa học 4
+                </p>
+            </div>
+
+            <!-- Nhập thông tin học sinh -->
+            <div class="space-y-3 mb-6 bg-sky-50 p-4 rounded-2xl border-2 border-sky-100">
+                <div>
+                    <label for="studentName" class="block text-sm font-bold text-sky-800 mb-1">
+                        ✏️ Họ và tên của em:
+                    </label>
+                    <input id="studentName" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" 
+                        class="w-full px-4 py-3 rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-base font-bold text-slate-700 bg-white">
+                </div>
+                <div>
+                    <label for="studentClass" class="block text-sm font-bold text-sky-800 mb-1">
+                        🏫 Lớp (không bắt buộc):
+                    </label>
+                    <select id="studentClass" class="w-full px-4 py-3 rounded-xl border-2 border-sky-200 focus:border-sky-500 focus:outline-none text-base font-bold text-slate-700 bg-white">
+                        <option value="">-- Chọn lớp --</option>
+                        <option value="4A">Lớp 4A</option>
+                        <option value="4B">Lớp 4B</option>
+                        <option value="4C">Lớp 4C</option>
+                        <option value="4D">Lớp 4D</option>
+                        <option value="4E">Lớp 4E</option>
+                        <option value="Khác">Lớp khác</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Chọn chế độ làm bài -->
+            <p class="text-center font-bold text-slate-700 mb-3 text-base">
+                👇 Em hãy chọn phần muốn ôn tập nhé:
+            </p>
+            <div class="space-y-3">
+                <button onclick="startQuiz('lsdl')" class="w-full btn-3d btn-blue text-white rounded-2xl p-4 flex items-center justify-between text-left">
+                    <div>
+                        <div class="text-lg sm:text-xl font-extrabold">🏛️ Lịch sử & Địa lí 4</div>
+                        <div class="text-xs sm:text-sm font-semibold text-sky-100">24 câu trắc nghiệm + 4 câu Đúng/Sai</div>
+                    </div>
+                    <span class="text-2xl">➡️</span>
+                </button>
+
+                <button onclick="startQuiz('khoahoc')" class="w-full btn-3d btn-green text-white rounded-2xl p-4 flex items-center justify-between text-left">
+                    <div>
+                        <div class="text-lg sm:text-xl font-extrabold">🔬 Khoa học 4</div>
+                        <div class="text-xs sm:text-sm font-semibold text-green-100">16 câu trắc nghiệm + 12 câu Đúng/Sai</div>
+                    </div>
+                    <span class="text-2xl">➡️</span>
+                </button>
+
+                <button onclick="startQuiz('all')" class="w-full btn-3d btn-orange text-white rounded-2xl p-4 flex items-center justify-between text-left">
+                    <div>
+                        <div class="text-lg sm:text-xl font-extrabold">🚀 Làm tất cả (Tổng hợp)</div>
+                        <div class="text-xs sm:text-sm font-semibold text-orange-100">Tất cả 56 câu hỏi ôn tập</div>
+                    </div>
+                    <span class="text-2xl">🔥</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. MÀN HÌNH LÀM BÀI (QUIZ) -->
+        <section id="quizScreen" class="hidden">
+            <!-- Thanh thông tin trên cùng -->
+            <div class="bg-white rounded-2xl shadow-md border-2 border-sky-200 p-3 mb-3 flex items-center justify-between gap-2">
+                <button onclick="goHomeConfirm()" class="text-sky-600 font-bold text-sm bg-sky-50 px-3 py-1.5 rounded-xl border border-sky-200 active:scale-95">
+                    🏠 Thoát
+                </button>
+                <div class="font-extrabold text-sky-800 text-sm sm:text-base" id="progressText">
+                    Câu 1/28
+                </div>
+                <div class="bg-amber-100 border-2 border-amber-300 text-amber-800 font-extrabold px-3 py-1 rounded-xl text-sm flex items-center gap-1">
+                    <span>⭐</span>
+                    <span id="scoreText">0</span>
+                </div>
+            </div>
+
+            <!-- Thanh tiến trình -->
+            <div class="w-full bg-white/80 rounded-full h-4 mb-4 p-0.5 shadow-inner border border-sky-200 overflow-hidden">
+                <div id="progressBar" class="bg-gradient-to-r from-sky-400 via-amber-400 to-orange-400 h-full rounded-full transition-all duration-300" style="width: 5%"></div>
+            </div>
+
+            <!-- Thẻ câu hỏi -->
+            <div id="questionCard" class="bg-white rounded-3xl shadow-xl border-4 border-sky-300 p-5 sm:p-6 animate-bounce-in">
+                <!-- Nhãn môn học & loại câu hỏi -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span id="subjectBadge" class="inline-block bg-sky-100 text-sky-700 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full">
+                        Lịch sử & Địa lí 4
+                    </span>
+                    <span id="timerText" class="text-slate-500 font-bold text-xs sm:text-sm flex items-center gap-1">
+                        ⏱️ <span id="timeElapsed">00:00</span>
+                    </span>
+                </div>
+
+                <!-- Nội dung câu hỏi -->
+                <h2 id="questionText" class="text-lg sm:text-xl font-extrabold text-slate-800 leading-snug mb-2">
+                    Nội dung câu hỏi sẽ hiện ở đây...
+                </h2>
+
+                <!-- Ghi chú / gợi ý (nếu có) -->
+                <div id="questionNote" class="hidden bg-amber-50 border-l-4 border-amber-400 text-amber-800 text-sm font-semibold p-2.5 rounded-r-xl mb-4">
+                </div>
+
+                <!-- Danh sách đáp án -->
+                <div id="optionsContainer" class="space-y-3 mt-4">
+                    <!-- Các nút đáp án sẽ được sinh tự động bằng JavaScript -->
+                </div>
+
+                <!-- Khu vực phản hồi đúng/sai -->
+                <div id="feedbackBox" class="hidden mt-4 p-3.5 rounded-2xl border-2 text-center font-bold text-base">
+                    <div id="feedbackTitle" class="text-lg font-extrabold mb-1"></div>
+                    <div id="feedbackDetail" class="text-sm font-semibold"></div>
+                </div>
+
+                <!-- Nút Câu tiếp theo -->
+                <button id="nextBtn" onclick="nextQuestion()" class="hidden w-full btn-3d btn-orange text-white font-extrabold text-lg sm:text-xl py-4 rounded-2xl mt-4 flex items-center justify-center gap-2">
+                    <span>Câu tiếp theo</span> <span>➡️</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. MÀN HÌNH TỔNG KẾT (RESULT) -->
+        <section id="resultScreen" class="hidden bg-white rounded-3xl shadow-xl border-4 border-amber-300 p-5 sm:p-6 animate-bounce-in">
+            <div class="text-center">
+                <div id="resultEmoji" class="text-6xl mb-2">🏆</div>
+                <h2 id="resultTitle" class="text-2xl sm:text-3xl font-extrabold text-sky-700">
+                    Xuất sắc!
+                </h2>
+                <p id="studentGreeting" class="text-slate-600 font-bold mt-1 text-base">
+                    Chúc mừng em đã hoàn thành bài ôn tập!
+                </p>
+
+                <!-- Hộp điểm số -->
+                <div class="my-5 bg-gradient-to-br from-sky-50 to-amber-50 border-4 border-sky-200 rounded-3xl p-5">
+                    <div class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-1">Kết quả của em</div>
+                    <div class="text-4xl sm:text-5xl font-extrabold text-orange-500">
+                        <span id="finalScore">0</span><span class="text-2xl text-slate-400">/</span><span id="finalTotal" class="text-3xl text-sky-600">0</span>
+                    </div>
+                    <div class="mt-2 inline-block bg-white px-4 py-1 rounded-full border border-sky-200 text-sm font-bold text-sky-700">
+                        Thời gian làm bài: <span id="finalTime">00:00</span>
+                    </div>
+                </div>
+
+                <!-- Các nút hành động -->
+                <div class="grid grid-cols-2 gap-3 mb-5">
+                    <button onclick="restartQuiz()" class="btn-3d btn-green text-white font-extrabold py-3.5 rounded-2xl text-base">
+                        🔄 Làm lại
+                    </button>
+                    <button onclick="goHome()" class="btn-3d btn-blue text-white font-extrabold py-3.5 rounded-2xl text-base">
+                        🏠 Về trang chủ
+                    </button>
+                </div>
+            </div>
+
+            <!-- Danh sách xem lại các câu làm sai -->
+            <div id="wrongSection" class="hidden mt-4 pt-4 border-t-2 border-dashed border-slate-200">
+                <h3 class="text-lg font-extrabold text-rose-600 mb-3 flex items-center gap-2">
+                    <span>📝</span> Xem lại các câu chưa đúng (<span id="wrongCount">0</span> câu):
+                </h3>
+                <div id="wrongList" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                    <!-- Danh sách câu sai -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hộp thoại xác nhận thoát tùy chỉnh (không dùng confirm() của trình duyệt) -->
+    <div id="confirmModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full text-center border-4 border-sky-300 shadow-2xl animate-bounce-in">
+            <div class="text-4xl mb-2">🤔</div>
+            <h3 class="text-xl font-extrabold text-slate-800 mb-2">Em muốn thoát bài làm?</h3>
+            <p class="text-slate-600 font-semibold text-sm mb-5">Kết quả hiện tại sẽ không được lưu lại đâu nhé!</p>
+            <div class="flex gap-3">
+                <button onclick="closeConfirmModal()" class="flex-1 btn-3d btn-blue text-white font-bold py-3 rounded-xl">
+                    Ở lại làm tiếp
+                </button>
+                <button onclick="confirmGoHome()" class="flex-1 btn-3d bg-rose-500 text-white font-bold py-3 rounded-xl">
+                    Thoát ra
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // DỮ LIỆU CÂU HỎI ĐẦY ĐỦ THEO ĐỀ CƯƠNG
+        // ============================================================
+        const lsdlQuestions = [
+            // Phần trắc nghiệm Lịch sử & Địa lí (24 câu)
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Lễ hội Gầu tào là lễ hội truyền thống của dân tộc nào?",
+                options: ["Kinh", "Tày", "Mường", "Mông"],
+                answer: 3
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Dãy núi cao và đồ sộ nhất nước ta là dãy núi nào?",
+                note: "Lưu ý: Có đỉnh Phan-xi-păng 3.143 m, cao nhất Việt Nam và Đông Dương.",
+                options: ["Dãy Trường Sơn", "Dãy Hoàng Liên Sơn", "Dãy Tam Đảo", "Dãy Cánh cung Đông Triều"],
+                answer: 1
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Vùng nào có khí hậu lạnh nhất cả nước?",
+                note: "Lưu ý: Địa hình núi cao và chịu ảnh hưởng mạnh của gió mùa Đông Bắc.",
+                options: ["Nam Bộ", "Trung Bộ", "Nam Trung Bộ", "Trung du và miền núi Bắc Bộ"],
+                answer: 3
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Đặc điểm chính của địa hình vùng Trung du và miền núi Bắc Bộ là gì?",
+                options: ["Tương đối bằng phẳng", "Cao nguyên xếp tầng", "Chủ yếu là đồi núi", "Dạng hình tam giác"],
+                answer: 2
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Mùa đông ở vùng Trung du và miền núi Bắc Bộ có đặc điểm gì nổi bật?",
+                options: ["Lạnh, có nơi có tuyết rơi", "Lạnh nhất cả nước, có nơi có tuyết", "Lạnh bình thường", "Không có tuyết"],
+                answer: 1
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Lễ hội Đền Hùng được tổ chức ở đâu?",
+                options: ["Lương Sơn, Hòa Bình", "Mai Châu, Hòa Bình", "Cao Phong, Hòa Bình", "Việt Trì, Phú Thọ"],
+                answer: 3
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Bác Hồ đọc \"Tuyên ngôn Độc lập\" tại Quảng trường Ba Đình vào thời gian nào?",
+                options: ["2/9/1944", "2/9/1945", "2/9/1946", "2/9/1947"],
+                answer: 1
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Lễ hội Đền Hùng diễn ra vào ngày nào âm lịch?",
+                options: ["10/3 âm lịch", "11/3 âm lịch", "12/3 âm lịch", "10/4 âm lịch"],
+                answer: 0
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Đắk Lắk có mấy mùa, đó là những mùa nào?",
+                options: ["4 mùa: Xuân, Hạ, Thu, Đông", "2 mùa: mùa mưa và mùa khô", "3 mùa: Xuân, Hạ, Đông", "2 mùa: Xuân, Hạ"],
+                answer: 1
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Khu di tích Đền Hùng gồm những đền nào?",
+                options: ["Đền Hạ, Nam, Bắc", "Đền Hạ, Trung, Thượng, Giếng", "Đền Hạ, Trung, Chính", "Đền Hạ, Trung"],
+                answer: 1
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Vùng Đồng bằng Bắc Bộ được bồi đắp phù sa chủ yếu bởi hệ thống sông nào?",
+                options: ["Sông Hồng – sông Đà", "Sông Hồng – sông Tiền", "Sông Hồng – sông Hậu", "Sông Hồng – sông Thái Bình"],
+                answer: 3
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Đồng bằng Bắc Bộ tiếp giáp với vịnh nào sau đây?",
+                options: ["Vịnh Thái Lan", "Vịnh Trung Bộ", "Vịnh Bắc Bộ", "Vịnh Ba Lan"],
+                answer: 2
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Loại đất chủ yếu ở vùng Đồng bằng Bắc Bộ là gì?",
+                options: ["Đất phù sa màu mỡ", "Đất phèn", "Đất mặn", "Đất phe-ra-lit"],
+                answer: 0
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Năm 1010, vua Lý Thái Tổ dời đô về đâu?",
+                options: ["Hoa Lư (Ninh Bình)", "Đại La (Hà Nội)", "Huế", "Đáp án khác"],
+                answer: 1
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Chiến thắng \"Điện Biên Phủ trên không\" diễn ra vào thời gian nào?",
+                options: ["12/1972", "11/1972", "10/1973", "12/1974"],
+                answer: 0
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Chiến thắng \"Điện Biên Phủ trên không\" diễn ra trong bao nhiêu ngày đêm?",
+                options: ["12 ngày đêm", "13 ngày đêm", "22 ngày đêm", "23 ngày đêm"],
+                answer: 0
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Chiến thắng 12 ngày đêm buộc Mỹ phải kí hiệp định nào?",
+                options: ["Hiệp định Pa-ri", "Hiệp định Giơ-ne-vơ", "Hiệp định Hác-măng", "Hiệp định Pa-tơ-nốt"],
+                answer: 0
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Vì sao vùng Đồng bằng Bắc Bộ có dân cư tập trung đông đúc nhất nước ta?",
+                options: ["Điều kiện tự nhiên thuận lợi", "Nhiều đặc sản", "Nhiều khoáng sản, hải sản", "Nhiều lễ hội lớn"],
+                answer: 0
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Người dân ở Đồng bằng Bắc Bộ chủ yếu là dân tộc nào?",
+                options: ["Kinh", "Tày", "Mông", "Thái"],
+                answer: 0
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Hệ thống đê có tác dụng gì đối với Đồng bằng Bắc Bộ?",
+                options: ["Có nhiều nước hơn", "Tạo cảnh quan đẹp hơn", "Hạn chế ngập lụt, trồng nhiều vụ lúa trong năm", "Cả A và B"],
+                answer: 2
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Vai trò quan trọng nhất của các nhà máy thuỷ điện ở vùng Trung du và miền núi Bắc Bộ là?",
+                options: ["Phát triển du lịch.", "Nuôi trồng thuỷ sản.", "Giảm lũ cho các vùng đồng bằng.", "Cung cấp điện cho sinh hoạt và sản xuất"],
+                answer: 3
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Ngày giỗ Tổ Hùng Vương được chọn là ngày Quốc lễ, điều này thể hiện truyền thống tốt đẹp nào của dân tộc?",
+                options: ["Hiếu học.", "Uống nước nhớ nguồn.", "Yêu thương con người.", "Hiếu thảo."],
+                answer: 1
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Làng quê truyền thống vùng Đồng bằng Bắc Bộ thường có:",
+                options: ["Nhà sàn làm từ gỗ, tre, nứa.", "Lũy tre, cổng làng, cây đa, giếng nước,...", "Nhà cao tầng, các trung tâm thương mại lớn.", "Nhà được đắp bằng đất."],
+                answer: 1
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "mc",
+                q: "Vị vua nào thời Lý đổi tên Đại La thành Thăng Long?",
+                options: ["Lý Thái Tổ.", "Lý Thánh Tông.", "Lý Nhân Tông.", "Lý Huệ Tông."],
+                answer: 0
+            },
+            // Câu Đúng/Sai Lịch sử & Địa lí (4 câu)
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "tf",
+                q: "[Đúng/Sai] Vùng Trung du và miền núi Bắc Bộ tiếp giáp với hai quốc gia là Lào và Campuchia.",
+                options: ["Đúng", "Sai"],
+                answer: 1,
+                explain: "Vùng Trung du và miền núi Bắc Bộ tiếp giáp với Lào và Trung Quốc."
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "tf",
+                q: "[Đúng/Sai] Vùng Trung du và miền núi Bắc Bộ có khí hậu nhiệt đới ẩm gió mùa với mùa đông lạnh nhất cả nước.",
+                options: ["Đúng", "Sai"],
+                answer: 0
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "tf",
+                q: "[Đúng/Sai] Vùng Trung du và miền núi Bắc Bộ có nhiều sông lớn thuận lợi cho phát triển thuỷ điện.",
+                options: ["Đúng", "Sai"],
+                answer: 0
+            },
+            {
+                subject: "Lịch sử & Địa lí 4",
+                type: "tf",
+                q: "[Đúng/Sai] Vùng Trung du và miền núi Bắc Bộ là nơi giàu tài nguyên khoáng sản bậc nhất cả nước.",
+                options: ["Đúng", "Sai"],
+                answer: 0
+            }
+        ];
+
+        const khoahocQuestions = [
+            // Phần trắc nghiệm Khoa học (16 câu)
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Nước có thể tồn tại ở những thể nào?",
+                options: ["Thể lỏng", "Thể rắn", "Thể khí", "Cả ba thể"],
+                answer: 3
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Các bệnh liên quan đến nước là:",
+                options: ["Tả, lị, thương hàn, tiêu chảy, bại liệt, viêm gan, mắt hột", "Viêm phổi, lao, cúm", "Tim mạch, huyết áp cao", "Bệnh về đường hô hấp"],
+                answer: 0
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Đâu là nguyên nhân gây ô nhiễm nguồn nước?",
+                options: ["Xả rác, phân, nước thải không đúng nơi", "Nước thải nhà máy, khai thác chưa xử lí", "Sự cố tràn dầu", "Cả ba đáp án trên đều đúng"],
+                answer: 3
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Đây là nguyên nhân gây ô nhiễm không khí nào?",
+                note: "🏭 Tình huống: Nhà máy xả khói đen gây ô nhiễm không khí.",
+                options: ["Núi lửa phun trào", "Cháy rừng", "Khí thải từ nhà máy công nghiệp", "Phương tiện giao thông"],
+                answer: 2
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Không khí có những tính chất gì?",
+                options: [
+                    "Trong suốt, không màu, có mùi",
+                    "Trong suốt, không màu, không mùi, không vị, có hình dạng nhất định",
+                    "Không màu, có mùi, không vị, không nén/dãn được",
+                    "Trong suốt, không màu, không mùi, không vị, không hình dạng nhất định, nén/dãn được"
+                ],
+                answer: 3
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Không khí gồm hai thành phần chính nào?",
+                options: ["Khí ô-xi và khí các-bô-níc", "Khí ô-xi và khí ni-tơ", "Khí các-bô-níc và khí ni-tơ", "Khí ô-xi và hơi nước"],
+                answer: 1
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Thành phố nào ở Việt Nam thường có mức độ ô nhiễm không khí cao đáng báo động?",
+                options: ["Hà Nội", "Đà Nẵng", "Hồ Chí Minh", "Cả A và C đều đúng"],
+                answer: 3
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Việc nào sau đây nên làm để tiết kiệm nước?",
+                options: ["Khóa chặt vòi khi không dùng", "Tắm vòi hoa sen thay tắm bồn", "Tưới cây bằng nước vo gạo, rửa rau", "Cả ba đáp án trên đều đúng"],
+                answer: 3
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Vì sao cần đảm bảo đủ ánh sáng trong lớp học?",
+                options: ["Hạn chế bệnh về mắt", "Đảm bảo chất lượng dạy và học", "Nâng cao hiệu quả năng lượng", "Cả ba đáp án trên đều đúng"],
+                answer: 3
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Điều gì sẽ xảy ra với Trái Đất nếu không có ánh sáng Mặt Trời?",
+                options: ["Gió ngừng, nước đóng băng, lạnh giá", "Thực vật không thể quang hợp", "Sinh vật thiếu không khí, thức ăn", "Cả ba đáp án trên đều đúng"],
+                answer: 3
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Vật nào dưới đây tự phát sáng?",
+                options: ["Trái Đất", "Mặt Trăng", "Mặt Trời", "Cái gương"],
+                answer: 2
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Trong các chất sau, chất nào tan trong nước?",
+                options: ["Cát", "Gạo", "Đường", "Gỗ"],
+                answer: 2
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Khi ánh sáng mặt trời chiếu sau lưng em thì em thấy bóng của mình đổ về phía:",
+                options: ["Phía bên trái", "Phía bên phải", "Phía sau lưng", "Phía trước mặt"],
+                answer: 3
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Nhiệt kế là dụng cụ để đo:",
+                options: ["Độ cao", "Nhiệt độ", "Độ dài", "Độ rộng"],
+                answer: 1
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Trong không khí, ánh sáng truyền theo đường:",
+                options: ["Đường thẳng", "Đường tròn", "Đường chéo", "Đường xiên"],
+                answer: 0
+            },
+            {
+                subject: "Khoa học 4",
+                type: "mc",
+                q: "Hệ thống sục không khí vào nước ở các đầm nuôi tôm, cá có tác dụng gì?",
+                options: ["Tăng lượng không khí", "Giảm lượng không khí", "Tăng lượng nước", "Giảm lượng nước"],
+                answer: 0
+            },
+            // Câu Đúng/Sai Khoa học (12 câu)
+            {
+                subject: "Khoa học 4",
+                type: "tf",
+                q: "[Đúng/Sai] Vật nóng hơn thì có nhiệt độ cao hơn, vật lạnh hơn có nhiệt độ thấp hơn.",
+                options: ["Đúng", "Sai"],
+                answer: 0
+            },
+            {
+                subject: "Khoa học 4",
+                type: "tf",
+                q: "[Đúng/Sai] Nhiệt truyền từ vật lạnh sang vật nóng.",
+                options: ["Đúng", "Sai"],
+                answer: 1,
+                explain: "Nhiệt luôn truyền từ vật nóng sang vật lạnh."
+            },
+            {
+                subject: "Khoa học 4",
+                type: "tf",
+                q: "[Đúng/Sai] Các kim loại dẫn nhiệt kém.",
+                options: ["Đúng", "Sai"],
+                answer: 1,
+                explain: "Các kim loại (như đồng, nhôm, sắt) dẫn nhiệt rất tốt."
+            },
+            {
+                subject: "Khoa học 4",
+                type: "tf",
+                q: "[Đúng/Sai] Có thể giữ ấm cho cây lúa nước bằng cách dẫn nước vào ruộng cho nước ngập gốc lúa.",
+                options: ["Đúng", "Sai"],
+                answer: 0
+            },
+            {
+                subject: "Khoa học 4",
+                type: "tf",
+                q: "[Đúng/Sai] Vật phát ra âm thanh được gọi là nguồn âm.",
+                options: ["Đúng", "Sai"],
+                answer: 0
+            },
+            {
+                subject: "Khoa học 4",
+                type: "tf",
+                q: "[Đúng/Sai] Âm thanh không truyền được qua chất rắn.",
+                options: ["Đúng", "Sai"],
+                answer: 1,
+                explain: "Âm thanh truyền được qua cả chất rắn, chất lỏng và chất khí."
+            },
+            {
+                subject: "Khoa học 4",
+                type: "tf",
+                q: "[Đúng/Sai] Khi âm thanh lan truyền ra càng xa thì độ to càng tăng.",
+                options: ["Đúng", "Sai"],
+                answer: 1,
+                explain: "Khi âm thanh lan truyền ra càng xa thì độ to càng giảm dần."
+            },
+            {
+                subject: "Khoa học 4",
+                type: "tf",
+                q: "[Đúng/Sai] Tiếp xúc thường xuyên với tiếng ồn có thể gây hại thính giác, nhức đầu, căng thẳng, rối loạn giấc ngủ, bệnh tim mạch.",
+                options: ["Đúng", "Sai"],
+                answer: 0
+            },
+            {
+                subject: "Khoa học 4",
+                type: "tf",
+                q: "[Đúng/Sai] Hát karaoke lớn lúc đêm khuya là việc nên làm.",
+                options: ["Đúng", "Sai"],
+                answer: 1,
+                explain: "Gây ô nhiễm tiếng ồn và ảnh hưởng giấc ngủ của mọi người xung quanh."
+            },
+            {
+                subject: "Khoa học 4",
+                type: "tf",
+                q: "[Đúng/Sai] Các vật phát ra âm thanh đều rung động.",
+                options: ["Đúng", "Sai"],
+                answer: 0
+            },
+            {
+                subject: "Khoa học 4",
+                type: "tf",
+                q: "[Đúng/Sai] Tiếng ồn không ảnh hưởng đến sức khoẻ con người.",
+                options: ["Đúng", "Sai"],
+                answer: 1,
+                explain: "Tiếng ồn gây ảnh hưởng xấu đến sức khỏe và tinh thần của con người."
+            },
+            {
+                subject: "Khoa học 4",
+                type: "tf",
+                q: "[Đúng/Sai] Nên giữ trật tự ở nơi công cộng.",
+                options: ["Đúng", "Sai"],
+                answer: 0
+            }
+        ];
+
+        // ============================================================
+        // HỆ THỐNG ÂM THANH (WEB AUDIO API)
+        // ============================================================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('soundText').textContent = soundEnabled ? 'Âm thanh' : 'Đã tắt';
+        }
+
+        function playTone(freq, type, duration, delay = 0) {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+            gain.gain.setValueAtTime(0.18, audioCtx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + delay);
+            osc.stop(audioCtx.currentTime + delay + duration);
+        }
+
+        function playCorrectSound() {
+            playTone(523.25, 'sine', 0.15, 0);     // C5
+            playTone(659.25, 'sine', 0.15, 0.1);   // E5
+            playTone(783.99, 'sine', 0.3, 0.2);    // G5
+        }
+
+        function playWrongSound() {
+            playTone(300, 'triangle', 0.2, 0);
+            playTone(230, 'triangle', 0.3, 0.15);
+        }
+
+        function playWinSound() {
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((n, idx) => playTone(n, 'sine', 0.25, idx * 0.12));
+        }
+
+        // Hiệu ứng pháo hoa nhẹ khi trả lời đúng
+        function launchConfetti() {
+            const colors = ['#facc15', '#38bdf8', '#fb923c', '#4ade80', '#f472b6'];
+            for (let i = 0; i < 18; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'confetti';
+                dot.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                dot.style.left = (20 + Math.random() * 60) + 'vw';
+                dot.style.top = (25 + Math.random() * 20) + 'vh';
+                dot.style.animationDuration = (0.6 + Math.random() * 0.6) + 's';
+                document.body.appendChild(dot);
+                setTimeout(() => dot.remove(), 1200);
+            }
+        }
+
+        // ============================================================
+        // BIẾN TRẠNG THÁI TRÒ CHƠI
+        // ============================================================
+        let currentMode = 'lsdl';
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+        let wrongAnswers = [];
+        let timerInterval = null;
+        let secondsElapsed = 0;
+        let studentName = '';
+        let studentClass = '';
+
+        const labels = ['A', 'B', 'C', 'D'];
+
+        function formatTime(sec) {
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function startTimer() {
+            stopTimer();
+            secondsElapsed = 0;
+            document.getElementById('timeElapsed').textContent = '00:00';
+            timerInterval = setInterval(() => {
+                secondsElapsed++;
+                document.getElementById('timeElapsed').textContent = formatTime(secondsElapsed);
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        // Bắt đầu làm bài
+        function startQuiz(mode) {
+            initAudio();
+            currentMode = mode;
+            studentName = document.getElementById('studentName').value.trim();
+            studentClass = document.getElementById('studentClass').value;
+
+            if (mode === 'lsdl') {
+                currentQuestions = [...lsdlQuestions];
+            } else if (mode === 'khoahoc') {
+                currentQuestions = [...khoahocQuestions];
+            } else {
+                currentQuestions = [...lsdlQuestions, ...khoahocQuestions];
+            }
+
+            currentIndex = 0;
+            score = 0;
+            wrongAnswers = [];
+
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            startTimer();
+            renderQuestion();
+        }
+
+        // Hiển thị câu hỏi hiện tại
+        function renderQuestion() {
+            answered = false;
+            const q = currentQuestions[currentIndex];
+            const total = currentQuestions.length;
+
+            // Cập nhật tiến trình & điểm
+            document.getElementById('progressText').textContent = `Câu ${currentIndex + 1}/${total}`;
+            document.getElementById('scoreText').textContent = score;
+            document.getElementById('progressBar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+            // Nhãn môn học
+            const badge = document.getElementById('subjectBadge');
+            badge.textContent = q.subject;
+            if (q.subject.includes('Khoa học')) {
+                badge.className = 'inline-block bg-green-100 text-green-700 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full';
+            } else {
+                badge.className = 'inline-block bg-sky-100 text-sky-700 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full';
+            }
+
+            // Nội dung câu hỏi
+            document.getElementById('questionText').textContent = `Câu ${currentIndex + 1}: ${q.q}`;
+
+            // Ghi chú (nếu có)
+            const noteEl = document.getElementById('questionNote');
+            if (q.note) {
+                noteEl.textContent = q.note;
+                noteEl.classList.remove('hidden');
+            } else {
+                noteEl.classList.add('hidden');
+            }
+
+            // Tạo nút đáp án
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            if (q.type === 'tf') {
+                container.className = 'grid grid-cols-2 gap-3 mt-4';
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `option-btn btn-3d w-full py-5 px-3 rounded-2xl border-3 font-extrabold text-xl transition flex flex-col items-center justify-center gap-1 ${
+                        idx === 0 
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:bg-emerald-100' 
+                        : 'bg-rose-50 border-rose-300 text-rose-800 hover:bg-rose-100'
+                    }`;
+                    btn.innerHTML = `<span class="text-3xl">${idx === 0 ? '✅' : '❌'}</span><span>${opt}</span>`;
+                    btn.onclick = () => selectAnswer(idx);
+                    container.appendChild(btn);
+                });
+            } else {
+                container.className = 'space-y-3 mt-4';
+                q.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn w-full text-left bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 rounded-2xl p-3.5 sm:p-4 font-bold text-base sm:text-lg text-slate-800 flex items-start gap-3 transition active:scale-[0.98] shadow-sm';
+                    btn.innerHTML = `
+                        <span class="shrink-0 w-8 h-8 rounded-full bg-sky-500 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">
+                            ${labels[idx]}
+                        </span>
+                        <span class="leading-snug pt-0.5">${opt}</span>
+                    `;
+                    btn.onclick = () => selectAnswer(idx);
+                    container.appendChild(btn);
+                });
+            }
+
+            // Ẩn feedback và nút tiếp theo
+            document.getElementById('feedbackBox').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+
+            // Hiệu ứng xuất hiện lại cho thẻ câu hỏi
+            const card = document.getElementById('questionCard');
+            card.classList.remove('animate-bounce-in', 'animate-shake');
+            void card.offsetWidth;
+            card.classList.add('animate-bounce-in');
+        }
+
+        // Xử lý khi học sinh chọn đáp án
+        function selectAnswer(selectedIndex) {
+            if (answered) return;
+            answered = true;
+
+            const q = currentQuestions[currentIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            const feedbackBox = document.getElementById('feedbackBox');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackDetail = document.getElementById('feedbackDetail');
+            const isCorrect = selectedIndex === q.answer;
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-sky-50', 'hover:bg-emerald-100', 'hover:bg-rose-100');
+
+                if (idx === q.answer) {
+                    btn.className = btn.className
+                        .replace('bg-slate-50', 'bg-emerald-100')
+                        .replace('bg-rose-50', 'bg-emerald-100')
+                        .replace('border-slate-200', 'border-emerald-500')
+                        .replace('border-rose-300', 'border-emerald-500')
+                        .replace('text-slate-800', 'text-emerald-900')
+                        .replace('text-rose-800', 'text-emerald-900');
+                    btn.classList.add('ring-4', 'ring-emerald-300');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.className = btn.className
+                        .replace('bg-slate-50', 'bg-rose-100')
+                        .replace('bg-emerald-50', 'bg-rose-100')
+                        .replace('border-slate-200', 'border-rose-500')
+                        .replace('border-emerald-300', 'border-rose-500')
+                        .replace('text-slate-800', 'text-rose-900')
+                        .replace('text-emerald-800', 'text-rose-900');
+                    btn.classList.add('ring-4', 'ring-rose-300');
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('scoreText').textContent = score;
+                playCorrectSound();
+                launchConfetti();
+
+                feedbackBox.className = 'mt-4 p-3.5 rounded-2xl border-2 text-center font-bold bg-emerald-50 border-emerald-400 text-emerald-800';
+                feedbackTitle.textContent = '🎉 Chính xác! Giỏi quá!';
+                feedbackDetail.textContent = q.explain ? q.explain : 'Em tiếp tục phát huy nhé!';
+            } else {
+                playWrongSound();
+                wrongAnswers.push({
+                    num: currentIndex + 1,
+                    question: q.q,
+                    yourAnswer: q.type === 'tf' ? q.options[selectedIndex] : `${labels[selectedIndex]}. ${q.options[selectedIndex]}`,
+                    correctAnswer: q.type === 'tf' ? q.options[q.answer] : `${labels[q.answer]}. ${q.options[q.answer]}`,
+                    explain: q.explain || ''
+                });
+
+                const card = document.getElementById('questionCard');
+                card.classList.remove('animate-shake');
+                void card.offsetWidth;
+                card.classList.add('animate-shake');
+
+                feedbackBox.className = 'mt-4 p-3.5 rounded-2xl border-2 text-center font-bold bg-rose-50 border-rose-400 text-rose-800';
+                feedbackTitle.textContent = '😢 Chưa đúng rồi!';
+                const correctText = q.type === 'tf' ? q.options[q.answer] : `${labels[q.answer]}. ${q.options[q.answer]}`;
+                feedbackDetail.textContent = `Đáp án đúng là: ${correctText}` + (q.explain ? ` (${q.explain})` : '');
+            }
+
+            feedbackBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentIndex === currentQuestions.length - 1) {
+                nextBtn.innerHTML = '<span>Xem kết quả</span> <span>🏆</span>';
+            } else {
+                nextBtn.innerHTML = '<span>Câu tiếp theo</span> <span>➡️</span>';
+            }
+            nextBtn.classList.remove('hidden');
+
+            // Cuộn nhẹ xuống để học sinh trên điện thoại thấy rõ nút "Câu tiếp theo"
+            setTimeout(() => {
+                nextBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        // Chuyển sang câu tiếp theo
+        function nextQuestion() {
+            if (currentIndex < currentQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                showResult();
+            }
+        }
+
+        // Hiển thị màn hình tổng kết
+        function showResult() {
+            stopTimer();
+            playWinSound();
+            launchConfetti();
+
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            const total = currentQuestions.length;
+            const percent = Math.round((score / total) * 100);
+
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('finalTotal').textContent = total;
+            document.getElementById('finalTime').textContent = formatTime(secondsElapsed);
+
+            let nameDisplay = studentName ? studentName : 'em';
+            if (studentClass) nameDisplay += ` (Lớp ${studentClass})`;
+
+            let title = '';
+            let emoji = '';
+            let greeting = '';
+
+            if (percent >= 90) {
+                emoji = '🏆';
+                title = 'Xuất sắc!';
+                greeting = `Tuyệt vời lắm ${nameDisplay}! Em nắm bài rất vững rồi đấy!`;
+            } else if (percent >= 70) {
+                emoji = '🌟';
+                title = 'Giỏi lắm!';
+                greeting = `Chúc mừng ${nameDisplay}! Em làm bài rất tốt, chỉ cần ôn thêm chút xíu thôi!`;
+            } else {
+                emoji = '💪';
+                title = 'Cố gắng thêm nhé!';
+                greeting = `${nameDisplay} đừng buồn nhé! Hãy xem lại các câu sai bên dưới rồi làm lại nào!`;
+            }
+
+            document.getElementById('resultEmoji').textContent = emoji;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('studentGreeting').textContent = greeting;
+
+            // Hiển thị danh sách câu sai
+            const wrongSection = document.getElementById('wrongSection');
+            const wrongList = document.getElementById('wrongList');
+            wrongList.innerHTML = '';
+
+            if (wrongAnswers.length > 0) {
+                document.getElementById('wrongCount').textContent = wrongAnswers.length;
+                wrongAnswers.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'bg-rose-50 border-2 border-rose-200 rounded-2xl p-3.5 text-sm';
+                    div.innerHTML = `
+                        <div class="font-extrabold text-slate-800 mb-1">Câu ${item.num}: ${item.question}</div>
+                        <div class="text-rose-700 font-semibold">❌ Em chọn: ${item.yourAnswer}</div>
+                        <div class="text-emerald-700 font-bold">✅ Đáp án đúng: ${item.correctAnswer}</div>
+                        ${item.explain ? `<div class="text-slate-600 font-semibold mt-1 italic">💡 ${item.explain}</div>` : ''}
+                    `;
+                    wrongList.appendChild(div);
+                });
+                wrongSection.classList.remove('hidden');
+            } else {
+                wrongSection.classList.add('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartQuiz() {
+            startQuiz(currentMode);
+        }
+
+        function goHome() {
+            stopTimer();
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('homeScreen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHomeConfirm() {
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.add('hidden');
+        }
+
+        function confirmGoHome() {
+            closeConfirmModal();
+            goHome();
+        }
+    </script>
+</body>
+</html>
